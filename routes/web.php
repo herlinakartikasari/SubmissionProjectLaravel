@@ -1,8 +1,9 @@
 <?php
+
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\JurusanController;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\ProdukController;
-use App\Http\Controllers\JurusanController;
 use App\Http\Controllers\MatakuliahController;
 
 Route::get('/', function () {
@@ -119,6 +120,10 @@ Route::post('/jurusan', [JurusanController::class, 'store'])
 ->name('jurusan.store');
 Route::resource('jurusan', JurusanController::class);
 //name() memberikan nama route agar pemanggilan alamat lebih mudah menggunakan route().
+Route::get('jurusan/{jurusan}/edit', [JurusanController::class, 'edit'])
+->name('jurusan.edit');
+Route::put('jurusan/{jurusan}', [JurusanController::class, 'update'])
+->name('jurusan.update');
 
 Route::get('/matakuliah', [MatakuliahController::class, 'index'])
     ->name('matakuliah.index');

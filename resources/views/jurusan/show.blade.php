@@ -21,6 +21,18 @@
             <th>Nama Jurusan</th>
             <td>{{ $jurusan->nama }}</td>
         </tr>
+        <tr>
+            <th>Jenjang</th>
+            <td>{{ $jurusan->jenjang }}</td>
+        </tr>
+        <tr>
+            <th>Akreditasi</th>
+            <td>{{ $jurusan->akreditasi }}</td>
+        </tr>
+        <tr>
+            <th>Keterangan</th>
+            <td>{{ $jurusan->keterangan }}</td>
+        </tr>
     </table>
 
     <br>
