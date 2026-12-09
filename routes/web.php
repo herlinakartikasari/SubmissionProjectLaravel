@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PeminjamanController;
 use App\Http\Controllers\JurusanController;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\ProdukController;
@@ -79,8 +80,7 @@ Route::get('/produk/{id}', [ProdukController::class, 'show'])
 
 Route::resource('produk', ProdukController::class);
 
-Route::get('/products',
-[ProductController::class,'index']);
+Route::get('/products', [ProdukController::class, 'index']);
 
 Route::get('/products/{id}', 
 function ($id) {
@@ -136,3 +136,12 @@ Route::post('/matakuliah', [MatakuliahController::class, 'store'])
 
 Route::get('/matakuliah/{id}', [MatakuliahController::class, 'show'])
     ->name('matakuliah.show');
+
+Route::get('/', fn() => redirect('/inner'));
+Route::controller(PeminjamanController::class)->group(function () {
+    Route::get('/inner', 'inner');
+    Route::get('/left', 'left');
+    Route::get('/relasi', 'relasi');
+    Route::get('/aktif', 'aktif');
+    Route::get('/jumlah', 'jumlah');
+});
