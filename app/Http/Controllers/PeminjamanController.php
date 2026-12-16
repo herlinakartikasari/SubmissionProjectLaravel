@@ -62,4 +62,102 @@ class PeminjamanController extends Controller
         $data= Anggota::withCount('peminjaman')->get();
         return view('join.jumlah', compact('data'));
     }
+
+    // API 1: INNER JOIN
+    public function apiInner()
+    {
+        $data = Peminjaman::join(
+            'anggota',
+            'anggota.id',
+            '=',
+            'peminjaman.anggota_id'
+        )
+        ->join(
+            'buku',
+            'buku.id',
+            '=',
+            'peminjaman.buku_id'
+        )
+        ->select(
+            'peminjaman.id',
+            'anggota.nama',
+            'buku.judul',
+            'peminjaman.tanggal_pinjam'
+        )
+        ->get();
+
+        return response()->json($data);
+    }
+
+    // API 2: LEFT JOIN
+    public function apiLeft()
+    {
+        $data = Anggota::leftJoin(
+            'peminjaman',
+            'anggota.id',
+            '=',
+            'peminjaman.anggota_id'
+        )
+        ->leftJoin(
+            'buku',
+            'buku.id',
+            '=',
+            'peminjaman.buku_id'
+        )
+        ->select(
+            'anggota.id',
+            'anggota.nama',
+            'buku.judul',
+            'peminjaman.tanggal_pinjam'
+        )
+        ->get();
+
+        return response()->json($data);
+    }
+
+    // API 3: RIGHT JOIN
+    public function apiRight()
+    {
+        $data = Peminjaman::rightJoin(
+            'buku',
+            'buku.id',
+            '=',
+            'peminjaman.buku_id'
+        )
+        ->leftJoin(
+            'anggota',
+            'anggota.id',
+            '=',
+            'peminjaman.anggota_id'
+        )
+        ->select(
+            'buku.id',
+            'buku.judul',
+            'anggota.nama',
+            'peminjaman.tanggal_pinjam'
+        )
+        ->get();
+
+        return response()->json($data);
+    }
+
+    // API 4: DATA ANGGOTA AKTIF
+    public function apiAktif()
+    {
+        $data = Anggota::has('peminjaman')
+            ->with('peminjaman.buku')
+            ->get();
+
+        return response()->json($data);
+    }
+
+    // API 5: JUMLAH PEMINJAMAN
+    public function apiJumlah()
+    {
+        $data = Anggota::withCount('peminjaman')
+            ->get();
+
+        return response()->json($data);
+    }
+
 }
